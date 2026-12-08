@@ -1,0 +1,102 @@
+/* The adapted worksheet itself. Used on screen (preview, student view) and on paper (print view).
+   Every visual setting comes from the child's reading profile via CSS custom properties. */
+.sheet {
+  --s-font: "Lexend";
+  --s-size: 18px;
+  --s-lh: 1.9;
+  --s-ls: 0.04em;
+  --s-ws: 0.16em;
+  --s-bg: #fbf5e6;
+  --s-width: 60ch;
+  --s-ink: #1b1f27;
+  --s-key: #1f3a5f;
+  --s-matra: #1f5fa8;
+  --s-matra-i: #b5480f;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--s-font), "Noto Sans Devanagari", sans-serif;
+  font-size: var(--s-size);
+  line-height: var(--s-lh);
+  word-spacing: var(--s-ws);
+  padding: 32px 36px 28px;
+  border-radius: 4px;
+  position: relative;
+}
+.sheet .w:not(.dv) { letter-spacing: var(--s-ls); }
+.sheet-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; border-bottom: 2px solid currentColor; padding-bottom: 8px; margin-bottom: 18px; }
+.sheet-title { font-size: 1.15em; font-weight: 700; margin: 0; line-height: 1.35; }
+.sheet-sub { font-size: 0.72em; white-space: nowrap; opacity: .8; }
+.sheet-meta { font-size: 0.8em; margin: 0 0 14px; }
+.sheet-help { border: 1.5px dashed currentColor; border-radius: 6px; padding: 8px 14px; margin: 0 0 18px; font-size: 0.82em; line-height: 1.6; }
+.sheet-help b { font-weight: 700; }
+.sheet-help .cj { display: inline-block; margin-right: 18px; white-space: nowrap; }
+
+.sheet .item { display: grid; grid-template-columns: 2.2em 1fr auto; column-gap: 10px; margin: 0 0 22px; break-inside: avoid; page-break-inside: avoid; }
+.sheet .item.instruction { margin: 26px 0 14px; }
+.sheet .item.instruction .num { text-align: left; }
+.sheet .item.instruction .body { font-weight: 700; }
+.sheet .num { font-weight: 700; text-align: right; }
+.sheet .body { max-width: var(--s-width); min-width: 0; }
+.sheet .ln { display: block; }
+.sheet ol.steps { margin: 0; padding-left: 1.6em; }
+.sheet ol.steps li { padding-left: 0.2em; margin-bottom: 0.15em; }
+.sheet ol.steps li::marker { font-weight: 700; }
+.sheet[lang="hi"] ol.steps { list-style-type: devanagari; }
+.sheet .item.instruction .gloss { font-weight: 400; }
+.sheet .kt { font-weight: 700; color: var(--s-key); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.22em; }
+.sheet .nm { font-weight: 700; }
+.sheet .blank { display: inline-block; min-width: 5.5em; border-bottom: 2px solid currentColor; height: 1em; vertical-align: -0.1em; margin: 0 0.15em; }
+.sheet .gloss { display: block; font-size: 0.8em; margin-top: 4px; padding-left: 10px; border-left: 3px solid var(--s-key); opacity: .92; line-height: 1.5; }
+.sheet .gloss::before { content: attr(data-label); font-size: 0.8em; font-weight: 700; margin-right: 6px; opacity: .75; }
+
+/* Devanagari: akshara spacing and matra colours */
+.sheet.ak-on .ak { margin-right: 0.09em; }
+.sheet.mt-on .mt { color: var(--s-matra); }
+.sheet.mt-on .mt-i { color: var(--s-matra-i); }
+
+/* Answer areas */
+.sheet .opts { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.sheet .opts li { display: flex; gap: 10px; align-items: baseline; }
+.sheet .box { display: inline-block; width: 0.95em; height: 0.95em; border: 2px solid currentColor; border-radius: 3px; flex: none; transform: translateY(0.12em); }
+.sheet .tf { display: flex; gap: 28px; margin-top: 6px; }
+.sheet .tf span { display: inline-flex; gap: 8px; align-items: baseline; }
+.sheet .wb { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.9em; }
+.sheet .wb-label { font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.sheet .wb span.word { border: 1.5px solid currentColor; border-radius: 4px; padding: 0 10px; line-height: 1.7; }
+.sheet .lines { margin-top: 8px; }
+.sheet .lines i { display: block; height: calc(var(--s-size) * var(--s-lh) * 1.05); border-bottom: 1.5px solid rgba(0,0,0,.35); }
+.sheet .work { margin-top: 8px; border: 1.5px solid rgba(0,0,0,.35); border-radius: 4px; height: calc(var(--s-size) * 5); }
+.sheet .answer-key { font-size: 0.75em; margin-top: 4px; color: var(--ok, #2f6b3a); font-weight: 700; }
+
+.sheet .qr { width: 66px; text-align: center; font-size: 9px; line-height: 1.2; font-family: "Lexend", sans-serif; letter-spacing: 0; word-spacing: 0; }
+.sheet .qr img { width: 62px; height: 62px; display: block; margin: 0 auto 2px; image-rendering: pixelated; }
+/* Codes that carry the question are denser, so print them bigger (about 3.2 cm) to scan easily from paper. */
+.sheet .qr.big { width: 124px; font-size: 10px; }
+.sheet .qr.big img { width: 120px; height: 120px; }
+.sheet .speak { appearance: none; border: 1.5px solid currentColor; background: transparent; border-radius: 999px; width: 2.1em; height: 2.1em; display: inline-grid; place-items: center; cursor: pointer; color: inherit; padding: 0; }
+.sheet .speak svg { width: 1.05em; height: 1.05em; }
+.sheet .speak[aria-pressed="true"] { background: var(--s-key); color: #fff; border-color: var(--s-key); }
+.sheet .w { border-radius: 3px; transition: background-color .08s; }
+.sheet .w.speaking { background: #ffe08a; box-shadow: 0 0 0 2px #ffe08a; }
+.sheet-foot { margin-top: 26px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,.2); font-size: 10px; font-family: "Lexend", sans-serif; letter-spacing: 0; word-spacing: 0; display: flex; justify-content: space-between; opacity: .7; line-height: 1.4; }
+.sheet .nowrap { white-space: nowrap; }
+
+/* Maths: bold, spaced operation signs; clear powers; stacked fractions */
+.sheet .op { font-weight: 700; padding: 0 0.08em; }
+.sheet .w:has(> .op) { color: var(--s-key); }
+.sheet .rt { font-weight: 700; }
+.sheet sup.pw { font-size: 0.7em; font-weight: 700; vertical-align: 0.75em; line-height: 0; margin-left: 0.04em; }
+.sheet .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.82em; line-height: 1.15; margin: 0 0.12em; font-weight: 700; }
+.sheet .frac .fn { border-bottom: 2px solid currentColor; padding: 0 0.2em; }
+.sheet .frac .fd { padding: 0 0.2em; }
+.sheet .ex { white-space: nowrap; display: inline-flex; align-items: center; flex-wrap: nowrap; vertical-align: middle; }
+.sheet .ex .pb { display: inline-flex; align-items: center; }
+.sheet .ex .pb > sup.pw { align-self: flex-start; vertical-align: 0; line-height: 1; margin-top: -0.15em; font-size: 0.68em; }
+.sheet .ex .op { padding: 0 0.22em; }
+.sheet .ex .br { font-size: 1.15em; line-height: 1; font-weight: 400; padding: 0 0.04em; }
+.sheet .ex .br.tall { font-size: 2.3em; font-weight: 300; transform: scaleX(0.7); margin: 0 -0.08em; }
+.sheet .ex .vr { font-style: italic; font-weight: 700; }
+.sheet .ex .frac { font-size: 1em; margin: 0 0.1em; line-height: 1.2; }
+.sheet .ex .frac .fn, .sheet .ex .frac .fd { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.sheet .ln:has(.frac), .sheet li:has(.frac) { padding: 0.3em 0; }
+.sheet .ln:has(.br.tall), .sheet li:has(.br.tall) { padding: 0.45em 0; }
